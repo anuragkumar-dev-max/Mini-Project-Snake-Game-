@@ -1,0 +1,328 @@
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Theme */
+:root {
+    --bg: #101310;
+    --surface: #181e19;
+    --surface-light: #202821;
+    --text: #e5e9e3;
+    --muted: #818a80;
+    --border: #2c352e;
+    --snake: #a8b9a7;
+    --food: #a66c5d;
+    --radius: 14px;
+}
+
+/* Basic Layout */
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+main {
+    width: 100%;
+    max-width: 1100px;
+    height: 100%;
+    margin: auto;
+}
+
+section {
+    width: 100%;
+    height: 100%;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.eyebrow {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.header h1 {
+    margin-top: 5px;
+    font-size: 34px;
+    font-weight: 650;
+    letter-spacing: -1.5px;
+}
+
+.header h1 span {
+    color: var(--snake);
+}
+
+.controls-hint {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--snake);
+    border-radius: 50%;
+}
+
+/* Score Cards */
+.infos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.info {
+    padding: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.info p {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.3px;
+}
+
+.info h3 {
+    margin-top: 9px;
+    font-size: 25px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.info span {
+    color: var(--text);
+}
+
+/* Game Board */
+.board {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    justify-content: center;
+    align-content: center;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+/* Blocks */
+.block {
+    width: 50px;
+    height: 50px;
+    border: 1px solid #242d26;
+    border-radius: 9px;
+    user-select: none;
+}
+
+/* Snake */
+.fill {
+    background: var(--snake);
+    border: 2px solid var(--surface);
+    border-radius: 12px;
+}
+
+/* Food */
+.food {
+    background: var(--food);
+    border: 3px solid var(--surface);
+    border-radius: 50%;
+}
+
+/* Footer */
+.game-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.separator {
+    color: var(--snake);
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #080a09c9;
+    backdrop-filter: blur(10px);
+}
+
+/* Modal Cards */
+.modal .start-game,
+.modal .game-over {
+    width: 100%;
+    max-width: 390px;
+    padding: 38px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 17px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 25px 80px #00000060;
+}
+
+.modal-tag {
+    color: var(--snake);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.snake-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: var(--surface-light);
+    color: var(--snake);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.modal h3 {
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.modal-description {
+    max-width: 285px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Buttons */
+.btn {
+    width: 100%;
+    max-width: 245px;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--snake);
+    border-radius: 9px;
+    background: var(--snake);
+    color: #171c18;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.btn:hover {
+    background: #bdcabc;
+    transform: translateY(-2px);
+}
+
+.btn span {
+    font-size: 18px;
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 4px;
+}
+
+.modal-hint {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+/* Hide Game Over Initially */
+.modal .game-over {
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    section {
+        padding: 16px;
+        gap: 15px;
+    }
+
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .controls-hint {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .infos {
+        gap: 8px;
+    }
+
+    .info {
+        padding: 12px 9px;
+    }
+
+    .info p {
+        font-size: 8px;
+        letter-spacing: 0.5px;
+    }
+
+    .info h3 {
+        font-size: 19px;
+    }
+
+    .game-footer {
+        gap: 7px;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .block {
+        width: 50px;
+        height: 50px;
+    }
+
+    .modal .start-game,
+    .modal .game-over {
+        padding: 30px 22px;
+    }
+}

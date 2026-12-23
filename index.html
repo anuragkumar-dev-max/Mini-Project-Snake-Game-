@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <main>
+        <section>
+
+            <header class="header">
+                <div>
+                    <p class="eyebrow">ARCADE COLLECTION / 001</p>
+                    <h1>Snake<span>.</span></h1>
+                </div>
+
+                <div class="controls-hint">
+                    <span class="status-dot"></span>
+                    ARROW KEYS TO PLAY
+                </div>
+            </header>
+
+            <!-- Scoreboard -->
+            <div class="infos">
+
+                <div class="info">
+                    <p>BEST SCORE</p>
+                    <h3><span id="high-score">0</span></h3>
+                </div>
+
+                <div class="info">
+                    <p>CURRENT SCORE</p>
+                    <h3><span id="score">0</span></h3>
+                </div>
+
+                <div class="info">
+                    <p>TIME PLAYED</p>
+                    <h3><span id="game-time">00:00</span></h3>
+                </div>
+
+            </div>
+
+            <!-- Game Board -->
+            <div class="board"></div>
+
+            <footer class="game-footer">
+                <span>EAT</span>
+                <span class="separator">/</span>
+                <span>GROW</span>
+                <span class="separator">/</span>
+                <span>BREAK YOUR RECORD</span>
+            </footer>
+
+        </section>
+
+        <!-- Game Modal -->
+        <div class="modal">
+
+            <!-- Start Screen -->
+            <div class="start-game">
+                <p class="modal-tag">READY PLAYER ONE</p>
+                <div class="snake-icon">S</div>
+                <h3>Snake Game</h3>
+                <p class="modal-description">
+                    Collect food, grow longer and beat your high score.
+                    Avoid the walls and your own tail.
+                </p>
+
+                <button class="btn btn-start" type="button">
+                    Start Playing <span>→</span>
+                </button>
+
+                <p class="modal-hint">USE ARROW KEYS TO MOVE</p>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div class="game-over">
+                <p class="modal-tag">ROUND COMPLETED</p>
+                <div class="snake-icon">S</div>
+                <h3>Game Over!</h3>
+                <p class="modal-description">
+                    Every round is a new opportunity. Try again!
+                </p>
+
+                <button class="btn btn-restart" type="button">
+                    Play Again <span>→</span>
+                </button>
+
+                <p class="modal-hint">GOOD LUCK</p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="./script.js"></script>
+
+</body>
+</html>
